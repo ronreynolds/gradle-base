@@ -8,17 +8,9 @@ version = "0.0.1-SNAPSHOT"
 
 val mainClass = "com.ronreynolds.temp.Main"
 
-// library versions
-val assertJVersion      = "3.27.3"         // 2025-01-18
-val jUnitJupiterVersion = "5.12.0"         // 2025-02-21
-val logbackVersion      = "1.5.17"         // 2025-02-25
-val lombokVersion       = "1.18.36"        // 2024-11-15
-val slf4jVersion        = "2.0.17"         // 2025-02-25
-
-
 java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 repositories {
@@ -26,20 +18,24 @@ repositories {
     mavenLocal()
 }
 
+fun DependencyHandlerScope.lombok() {
+    compileOnly(libs.lombok)
+    annotationProcessor(libs.lombok)
+    testCompileOnly(libs.lombok)
+    testAnnotationProcessor(libs.lombok)
+}
+
 dependencies {
-    implementation("org.slf4j:slf4j-api:$slf4jVersion")
-    runtimeOnly   ("ch.qos.logback:logback-classic:$logbackVersion")
+    implementation(libs.slf4j.api)
+    runtimeOnly   (libs.logback)
     
     // test dependencies
-    testImplementation("org.assertj:assertj-core:$assertJVersion")
-    testImplementation("org.junit.jupiter:junit-jupiter:$jUnitJupiterVersion")
-    testRuntimeOnly   ("org.junit.platform:junit-platform-launcher")
+    testImplementation(libs.assertj)
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly   (libs.junit.launcher)
 
     // Lombok dependencies
-    compileOnly            ("org.projectlombok:lombok:$lombokVersion")
-    annotationProcessor    ("org.projectlombok:lombok:$lombokVersion")
-    testCompileOnly        ("org.projectlombok:lombok:$lombokVersion")
-    testAnnotationProcessor("org.projectlombok:lombok:$lombokVersion")
+    lombok()
 }
 
 tasks.compileJava {
